@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Cenaduría Amalia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff3c4, #f5b942);
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px #0002;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            text-align: center;
+            color: #8b351b;
+        }
+
+        .descripcion {
+            margin-bottom: 25px;
+            text-align: center;
+            color: #666;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 6px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #e8a12c;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #963e20;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #722b15;
+        }
+
+        .enlace {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        a {
+            color: #963e20;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #b00020;
+            background: #ffe7e7;
+            padding: 10px;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <h1>🍲 Cenaduría Amalia</h1>
+
+        <p class="descripcion">Crea tu cuenta de cliente</p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{% url 'registro' %}" id="formRegistro">
+
+            {% csrf_token %}
+
+            <label for="nombre">Nombre completo</label>
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Escribe tu nombre"
+                autocomplete="name"
+                required
+            >
+
+            <label for="usuario">Nombre de usuario</label>
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Elige un nombre de usuario"
+                autocomplete="username"
+                required
+            >
+
+            <label for="correo">Correo electrónico</label>
+            <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="ejemplo@correo.com"
+                autocomplete="email"
+                required
+            >
+
+            <!-- CAMPO DE EDAD AGREGADO -->
+            <label for="edad">Edad</label>
+            <input
+                type="number"
+                id="edad"
+                name="edad"
+                placeholder="Escribe tu edad"
+                min="13"
+                max="120"
+                required
+            >
+
+            <label for="password">Contraseña</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Crea una contraseña"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+            <label for="confirmar">Confirmar contraseña</label>
+            <input
+                type="password"
+                id="confirmar"
+                name="confirmar"
+                placeholder="Repite tu contraseña"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+            <p id="mensajeError" class="error" hidden>
+                Las contraseñas no coinciden.
+            </p>
+
+            <button type="submit">Crear cuenta</button>
+
+        </form>
+
+        <p class="enlace">
+            ¿Ya tienes cuenta?
+            <a href="{% url 'login' %}">Inicia sesión</a>
+        </p>
+
+    </main>
+
+    <script>
+        const formulario = document.getElementById("formRegistro");
+        const password = document.getElementById("password");
+        const confirmar = document.getElementById("confirmar");
+        const mensajeError = document.getElementById("mensajeError");
+
+        formulario.addEventListener("submit", function(event) {
+
+            if (password.value !== confirmar.value) {
+                event.preventDefault();
+                mensajeError.hidden = false;
+                confirmar.focus();
+            } else {
+                mensajeError.hidden = true;
+            }
+
+        });
+
+        confirmar.addEventListener("input", function() {
+            mensajeError.hidden = true;
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platillos | Cenaduría Amalia</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8ed;
+            color: #40271f;
+        }
+        header {
+            padding: 25px;
+            text-align: center;
+            background: #702719;
+            color: white;
+        }
+        main {
+            width: 92%;
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        h2 { color: #702719; }
+        .boton {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #963e20;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .boton:hover { background: #702719; }
+        .lista {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+        .producto {
+            padding: 20px;
+            background: white;
+            border: 1px solid #ead9c9;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0000000d;
+        }
+        .producto h3 { color: #702719; }
+        .precio {
+            color: #963e20;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .estado {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #e5f6e8;
+            color: #205c2c;
+            font-size: 13px;
+        }
+        .agotado {
+            background: #fbe7e4;
+            color: #942f24;
+        }
+        .vacio {
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .mensajes {
+            padding: 12px;
+            border-radius: 8px;
+            background: #e5f6e8;
+            color: #205c2c;
+        }
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            background: #702719;
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍲 Cenaduría Amalia</h1>
+        <p>Administración de platillos</p>
+    </header>
+
+    <main>
+        <div class="encabezado">
+            <div>
+                <h2>🍽️ Platillos registrados</h2>
+                <p>Consulta los productos de tu cenaduría.</p>
+            </div>
+            <a class="boton" href="{% url 'agregar_producto' %}">+ Agregar platillo</a>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="mensajes">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <div class="lista">
+            {% for producto in productos %}
+                <article class="producto">
+                    {% if producto.imagen %}
+                        <img
+                            src="{{ producto.imagen.url }}"
+                            alt="{{ producto.nombre }}"
+                            style="width:100%; height:180px; object-fit:cover; border-radius:8px;"
+                        >
+                    {% endif %}
+
+                    <h3>{{ producto.nombre }}</h3>
+                    <p>{{ producto.descripcion|default:"Sin descripción." }}</p>
+                    <p class="precio">${{ producto.precio }}</p>
+
+                    {% if producto.disponible %}
+                        <span class="estado">Disponible</span>
+                    {% else %}
+                        <span class="estado agotado">No disponible</span>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <div class="vacio">
+                    <h3>Aún no hay platillos registrados</h3>
+                    <p>Usa el botón para agregar el primero.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <p>
+            <a class="boton" href="{% url 'panel_administrador' %}">
+                ← Volver al administrador
+            </a>
+        </p>
+    </main>
+
+    <footer>Cenaduría Amalia · Administración</footer>
+</body>
+</html>

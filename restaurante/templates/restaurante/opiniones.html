@@ -1,0 +1,408 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opiniones | Cenaduría Amalia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --vino: #641e1e;
+            --vino-oscuro: #45130f;
+            --dorado: #d9ae60;
+            --crema: #fff8ef;
+            --texto: #40251d;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--crema);
+            color: var(--texto);
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--vino-oscuro);
+            border-bottom: 3px solid var(--dorado);
+        }
+
+        .encabezado {
+            max-width: 1250px;
+            margin: auto;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            color: var(--dorado);
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+        }
+
+        nav a, nav button {
+            color: white;
+            text-decoration: none;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 5px;
+            background: transparent;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav button:hover,
+        nav a.activo {
+            color: var(--dorado);
+            background: #ffffff12;
+        }
+
+        .contenido {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 25px;
+        }
+
+        .presentacion {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .presentacion .etiqueta {
+            color: #9b7139;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--vino);
+        }
+
+        .presentacion h1 {
+            font-size: clamp(30px, 5vw, 43px);
+            margin: 12px 0;
+        }
+
+        .presentacion p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: #765b50;
+        }
+
+        .columnas {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 30px;
+            border: 1px solid #eadcc9;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px #40251d0d;
+        }
+
+        .tarjeta h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .descripcion {
+            color: #80695d;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 155px;
+            resize: vertical;
+            padding: 14px;
+            border: 1px solid #dfcfc0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--dorado);
+            box-shadow: 0 0 0 3px #d9ae6025;
+        }
+
+        .boton {
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: var(--vino);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background: var(--vino-oscuro);
+        }
+
+        .lista-opiniones {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .opinion {
+            background: white;
+            border: 1px solid #eadcc9;
+            border-left: 4px solid var(--dorado);
+            padding: 20px;
+            border-radius: 9px;
+        }
+
+        .opinion-cabecera {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .opinion strong {
+            color: var(--vino);
+        }
+
+        .fecha {
+            color: #927e70;
+            font-size: 12px;
+        }
+
+        .comentario {
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            color: #59463d;
+        }
+
+        .vacio {
+            padding: 25px;
+            text-align: center;
+            color: #80695d;
+            background: #fff;
+            border: 1px dashed #d9c5ad;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        .mensaje {
+            padding: 12px 15px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            background: #f4ead7;
+            color: var(--vino);
+            font-size: 14px;
+        }
+
+        footer {
+            margin-top: 65px;
+            padding: 25px;
+            text-align: center;
+            color: white;
+            background: var(--vino-oscuro);
+            border-top: 3px solid var(--dorado);
+        }
+
+        @media (max-width: 850px) {
+            .encabezado {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .columnas {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .logo {
+                font-size: 24px;
+            }
+
+            nav a, nav button {
+                font-size: 12px;
+                padding: 9px;
+            }
+
+            .contenido {
+                margin: 35px auto;
+                padding: 0 15px;
+            }
+
+            .tarjeta {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="encabezado">
+        <div class="logo">🍲 Cenaduría Amalia</div>
+
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'menu' %}">Menú</a>
+            <a href="{% url 'horario' %}">Horario</a>
+            <a href="{% url 'contacto' %}">Contacto</a>
+            <a href="{% url 'opiniones' %}" class="activo">Opiniones</a>
+            <a href="{% url 'mi_perfil' %}">Mi perfil</a>
+
+            {% if user.is_staff %}
+                <a href="{% url 'panel_administrador' %}">Administración</a>
+            {% endif %}
+
+            <form method="POST" action="{% url 'cerrar_sesion' %}">
+                {% csrf_token %}
+                <button type="submit">Cerrar sesión</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<main class="contenido">
+
+    <section class="presentacion">
+        <span class="etiqueta">Tu experiencia nos importa</span>
+        <h1>Opiniones de nuestros clientes</h1>
+        <p>
+            En Cenaduría Amalia queremos ofrecerte siempre lo mejor.
+            Comparte tu experiencia y ayúdanos a seguir mejorando
+            nuestros platillos y nuestro servicio.
+        </p>
+    </section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mensaje">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="columnas">
+
+        <section class="tarjeta">
+            <h2>Comparte tu opinión</h2>
+
+            <p class="descripcion">
+                Cuéntanos cómo fue tu experiencia en Cenaduría Amalia.
+                Tu comentario será recibido por nuestro administrador.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="comentario">Tu opinión</label>
+
+                <textarea
+                    id="comentario"
+                    name="comentario"
+                    maxlength="2000"
+                    placeholder="Escribe aquí tu experiencia..."
+                    required
+                ></textarea>
+
+                <button class="boton" type="submit">
+                    Enviar opinión
+                </button>
+            </form>
+        </section>
+
+        <section>
+            <div class="tarjeta" style="margin-bottom: 18px;">
+                <h2>Lo que opinan nuestros clientes</h2>
+                <p class="descripcion" style="margin-bottom: 0;">
+                    Estas son las experiencias que nuestros clientes
+                    han compartido.
+                </p>
+            </div>
+
+            <div class="lista-opiniones">
+
+                {% for opinion in opiniones %}
+                    <article class="opinion">
+                        <div class="opinion-cabecera">
+                            <strong>
+                                {{ opinion.cliente.first_name|default:opinion.cliente.username }}
+                            </strong>
+
+                            <span class="fecha">
+                                {{ opinion.fecha|date:"d/m/Y H:i" }}
+                            </span>
+                        </div>
+
+                        <p class="comentario">{{ opinion.comentario }}</p>
+                    </article>
+
+                {% empty %}
+                    <div class="vacio">
+                        Todavía no hay opiniones.
+                        ¡Sé el primero en compartir tu experiencia!
+                    </div>
+                {% endfor %}
+
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    Cenaduría Amalia · Sabor tradicional mexicano
+</footer>
+
+</body>
+</html>

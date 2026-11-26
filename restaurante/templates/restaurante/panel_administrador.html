@@ -1,0 +1,199 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar restaurante | Cenaduría Amalia</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fff7e8;
+            color: #791f1f;
+            min-height: 100vh;
+            padding: 30px 16px;
+        }
+
+        .contenedor {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 35px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(80, 30, 20, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #9d2525;
+            font-size: 38px;
+            margin-bottom: 38px;
+        }
+
+        .opciones-admin {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px 24px;
+        }
+
+        .boton-admin {
+            min-height: 105px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            background: #fff0cf;
+            border: 1px solid #f3cd8c;
+            border-radius: 14px;
+            color: #792020;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .boton-admin:hover {
+            background: #ffe2a8;
+            transform: translateY(-2px);
+        }
+
+        .separador {
+            border: none;
+            border-top: 1px solid #dddddd;
+            margin: 45px 0 35px;
+        }
+
+        .zona-sesion {
+            display: flex;
+            justify-content: center;
+        }
+
+        .boton-cerrar {
+            display: inline-block;
+            background: #b52222;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 12px;
+            padding: 22px 38px;
+            font-size: 23px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton-cerrar:hover {
+            background: #8e1717;
+        }
+
+        .mensajes {
+            margin-bottom: 24px;
+        }
+
+        .mensaje {
+            padding: 13px 16px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #e8f5e9;
+            color: #256029;
+            border: 1px solid #b7dfb9;
+        }
+
+        .contador {
+            display: block;
+            margin-top: 8px;
+            font-size: 15px;
+            font-weight: normal;
+            color: #9d2525;
+        }
+
+        @media (max-width: 650px) {
+            .contenedor {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 30px;
+                margin-bottom: 28px;
+            }
+
+            .opciones-admin {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .boton-admin {
+                min-height: 80px;
+                font-size: 21px;
+            }
+
+            .boton-cerrar {
+                font-size: 20px;
+                padding: 18px 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="contenedor">
+
+        <h1>Administrar restaurante</h1>
+
+        {% if messages %}
+            <div class="mensajes">
+                {% for message in messages %}
+                    <div class="mensaje">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="opciones-admin">
+
+            <a href="{% url 'agregar_producto' %}" class="boton-admin">
+                ➕ Agregar o modificar platillos
+            </a>
+
+            <a href="{% url 'editar_horario' %}" class="boton-admin">
+                🕒 Editar horario
+            </a>
+
+            <a href="{% url 'editar_telefonos' %}" class="boton-admin">
+                📞 Editar teléfonos
+            </a>
+
+            <a href="{% url 'menu' %}" class="boton-admin">
+                📋 Ver menú
+            </a>
+
+            <a href="{% url 'administrar_opiniones' %}" class="boton-admin">
+                💬 Opiniones recibidas
+                <span class="contador">
+                    {{ total_opiniones }} opiniones registradas
+                </span>
+            </a>
+
+        </div>
+
+        <hr class="separador">
+
+        <div class="zona-sesion">
+            <form method="POST" action="{% url 'cerrar_sesion' %}">
+                {% csrf_token %}
+                <button type="submit" class="boton-cerrar">
+                    🚪 Cerrar sesión
+                </button>
+            </form>
+        </div>
+
+    </main>
+</body>
+</html>
